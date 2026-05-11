@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel Moraes | Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://kit.fontawesome.com/7b2c2e2d9f.js" crossorigin="anonymous"></script>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #050816;
+      --card: rgba(255,255,255,0.05);
+      --primary: #00ffff;
+      --secondary: #7c3aed;
+      --text: #ffffff;
+      --gray: #9ca3af;
+      --border: rgba(255,255,255,0.1);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at top left, rgba(124,58,237,0.25), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(0,255,255,0.15), transparent 20%);
+    }
+
+    body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: rgba(0,0,0,0.3);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    section {
+      padding: 120px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      animation: fadeLeft 1s ease;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      color: var(--primary);
+      text-shadow: 0 0 20px var(--primary);
+    }
+
+    .hero-text p {
+      color: var(--gray);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 12px;
+      border: none;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: black;
+      box-shadow: 0 0 25px rgba(0,255,255,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary);
+      color: black;
+    }
+
+    .hero-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      animation: fadeRight 1s ease;
+    }
+
+    .hero-image img {
+      width: 350px;
+      border-radius: 30px;
+      border: 2px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 50px rgba(0,255,255,0.2);
+    }
+
+    .title {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .title span {
+      color: var(--primary);
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--primary);
+      box-shadow: 0 0 25px rgba(0,255,255,0.15);
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .card p {
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .skill {
+      background: var(--card);
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+    }
+
+    .skill:hover {
+      transform: scale(1.05);
+      border-color: var(--primary);
+    }
+
+    .skill i {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: 0.4s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(124,58,237,0.25);
+    }
+
+    .project-image {
+      height: 220px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--primary);
+    }
+
+    .project-content {
+      padding: 25px;
+    }
+
+    .project-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: var(--gray);
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .project-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      border-radius: 50%;
+      color: white;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: 0.3s;
+      border: 1px solid var(--border);
+    }
+
+    .socials a:hover {
+      transform: translateY(-8px) scale(1.1);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(0,255,255,0.25);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: var(--gray);
+    }
+
+    .glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: rgba(0,255,255,0.08);
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: -1;
+      animation: pulse 8s infinite alternate;
+    }
+
+    .glow:nth-child(1) {
+      top: 0;
+      left: 0;
+    }
+
+    .glow:nth-child(2) {
+      bottom: 0;
+      right: 0;
+      background: rgba(124,58,237,0.12);
+    }
+
+    @keyframes fadeLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeRight {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.2);
+      }
+    }
+
+    @media(max-width: 900px) {
+
+      .hero {
+        text-align: center;
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.8rem;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-image img {
+        width: 280px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="glow"></div>
+  <div class="glow"></div>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Gabriel.dev</div>
+
+      <div class="nav-links">
+        <a href="#about">Sobre</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projetos</a>
+        <a href="#contact">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>
+        Olá, eu sou <br>
+        <span>Gabriel Moraes</span>
+      </h1>
+
+      <p>
+        Desenvolvedor apaixonado por tecnologia, interfaces modernas e experiências digitais.
+        Graduado com experiência em desenvolvimento web, Java, Python, JavaScript, SQL, Além de desenvolvimento mobile e criação de projetos modernos.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">
+          Ver Projetos
+        </a>
+
+        <a href="#contact" class="btn btn-outline">
+          Contato
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="Foto.png" alt="Foto perfil">
+    </div>
+
+  </section>
+
+  <section id="about">
+
+    <h2 class="title">Sobre <span>Mim</span></h2>
+
+    <div class="about">
+
+      <div class="card">
+        <h3>Quem sou eu</h3>
+
+        <p>
+          Sou desenvolvedor focado em full stack dev usando JavaScript, Java, Python e bancos como MySQL, PostgreeSQL e MongoDB.
+          Gosto de criar experiências modernas, interfaces bonitas e aplicações funcionais.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Objetivo</h3>
+
+        <p>
+          Busco evoluir constantemente como desenvolvedor, Aceitando novos desafios e oportunidades.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Diferenciais</h3>
+
+        <p>
+          UI moderna, foco em experiência do usuário, aprendizado rápido,
+          criatividade e dedicação, além do ótimo trabalho em equipe.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="skills">
+
+    <h2 class="title">Minhas <span>Skills</span></h2>
+
+    <div class="skills-grid">
+
+      <div class="skill">
+        <i class="fa-brands fa-html5"></i>
+        <h3>HTML5</h3>
+      </div>
+
+      <div class="skill">
+        <i class="fa-brands fa-css3-alt"></i>
+        <h3>CSS3</h3>
+      </div>
+
+      <div class="skill">
+        <i class="fa-brands fa-js"></i>
+        <h3>JavaScript</h3>
+      </div>
+
+      <div class="skill">
+        <i class="fa-brands fa-java"></i>
+        <h3>Java</h3>
+      </div>
+
+      <div class="skill">
+        <i class="fa-brands fa-git-alt"></i>
+        <h3>Git</h3>
+      </div>
+
+      <div class="skill">
+        <i class="fa-brands fa-github"></i>
+        <h3>GitHub</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="projects">
+
+    <h2 class="title">Meus <span>Projetos</span></h2>
+
+    <div class="projects">
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <i class="fa-solid fa-link"></i>
+        </div>
+
+        <div class="project-content">
+          <h3>Encurtador de URL</h3>
+
+          <p>
+            Projeto desenvolvido em Java com foco em encurtamento de links,
+            organização de URLs e interface moderna.
+          </p>
+
+          <div class="project-links">
+            <a href="#">GitHub</a>
+            <a href="#">Demo</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <i class="fa-solid fa-code"></i>
+        </div>
+
+        <div class="project-content">
+          <h3>Landing Page Gamer</h3>
+
+          <p>
+            Landing page responsiva inspirada em interfaces modernas estilo Apple/Tesla.
+          </p>
+
+          <div class="project-links">
+            <a href="#">GitHub</a>
+            <a href="#">Demo</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="project-card">
+
+        <div class="project-image">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+
+        <div class="project-content">
+          <h3>Portfólio Interativo</h3>
+
+          <p>
+            Projeto moderno com animações, responsividade e visual premium dark.
+          </p>
+
+          <div class="project-links">
+            <a href="#">GitHub</a>
+            <a href="#">Demo</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="contact" id="contact">
+
+    <h2 class="title">Entre em <span>Contato</span></h2>
+
+    
+
+    <p>
+      Vamos criar algo incrível juntos.
+    </p>
+
+    <div class="socials">
+
+      <a href="https://github.com/moraesgabe" target="_blank">
+        <img src="github.png" alt="">
+        <i class="fa-brands fa-github"></i>
+      </a>
+
+      <a href="https://www.linkedin.com/in/gabriel-moraes00/" target="_blank">
+        <img src="linkedin.png" alt="">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+
+      <a href="https://www.instagram.com/itsnot_ky_/" target="_blank">
+        <img src="instagram.png" alt="">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+
+      <a href="mailto: gabrielvsm2003@gmail.com">
+        <img src="email.png" alt="">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Gabriel Moraes • Desenvolvido com HTML, CSS e JavaScript.
+  </footer>
+
+  <script>
+
+    const cards = document.querySelectorAll('.card, .skill, .project-card');
+
+    window.addEventListener('scroll', () => {
+
+      cards.forEach(card => {
+
+        const cardTop = card.getBoundingClientRect().top;
+
+        if(cardTop < window.innerHeight - 100) {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }
+
+      });
+
+    });
+
+    cards.forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(40px)';
+      card.style.transition = '0.6s ease';
+    });
+
+  </script>
+
+</body>
+</html>
+
